@@ -1,6 +1,6 @@
 # CS100 Quiz
 
-A cute practice quiz and flashcard deck for my CS100 tests and final. Pick Test 1 (19 questions), Test 2 (10 questions) or Final (all 29). All 19 study-guide questions, with sounds, read-aloud, flashcards, a "Type it" mode for tests with no word box, and both answers marked on the extra-credit questions.
+A cute practice quiz and flashcard deck for my CS100 tests and final. Pick Test 1 (19 questions), Test 2 (10 questions) or Final (all 29). Includes sounds, read-aloud, flashcards, a "Type it" mode for tests with no word box, and both answers marked on the extra-credit questions.
 
 **Open it:** https://sahltyy.github.io/cs100-quiz/
 
