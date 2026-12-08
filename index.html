@@ -123,6 +123,10 @@ h1{font-family:var(--font-display);font-weight:400;font-size:clamp(2rem,7.4vw,2.
 .seg{display:inline-flex;padding:4px;gap:4px;background:var(--surface);border:2.5px solid var(--outline);border-radius:999px;box-shadow:3px 3px 0 var(--outline)}
 .seg button{border:0;background:transparent;padding:6px 14px;border-radius:999px;font-weight:800;font-size:.98rem;cursor:pointer;color:var(--ink-soft)}
 .seg button[aria-selected="true"]{background:var(--pink);color:var(--on-fill)}
+.set-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.set-row .tagline{font-size:.78rem}
+.set-seg button[aria-checked="true"]{background:var(--butter);color:var(--on-butter)}
+.set-seg button .cnt{font-family:var(--font-mono);font-weight:500;font-size:.78rem;opacity:.75;margin-left:4px}
 .toggles{display:flex;flex-wrap:wrap;gap:8px}
 .tog{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;border:2px solid var(--outline);background:var(--surface);font-weight:700;font-size:.9rem;cursor:pointer}
 .tog[aria-pressed="true"]{background:var(--butter-soft)}
@@ -316,11 +320,20 @@ h1{font-family:var(--font-display);font-weight:400;font-size:clamp(2rem,7.4vw,2.
     </div>
     <div class="hero-text">
       <h1>CS100 Test Prep</h1>
-      <p class="sub">All 19 study-guide questions. Tap an answer to hear how you did.</p>
+      <p class="sub" id="sub">All 29 study-guide questions from Test 1 and Test 2. Tap an answer to hear how you did.</p>
       <div class="chips"><p class="chip"><span class="ic" data-icon="cal"></span><span id="countdown">Thu 8:00 AM</span></p><p class="chip ok-chip" id="offline-chip" hidden><span class="ic" data-icon="ok"></span>Works offline</p></div>
     </div>
     <p class="bubble" id="bubble" aria-hidden="true">Hi! Ready to study?</p>
   </header>
+
+  <div class="set-row">
+    <span class="tagline">Study</span>
+    <div class="seg set-seg" role="radiogroup" aria-label="Which test">
+      <button type="button" role="radio" data-set="t1" aria-checked="false">Test 1<span class="cnt">19</span></button>
+      <button type="button" role="radio" data-set="t2" aria-checked="false">Test 2<span class="cnt">10</span></button>
+      <button type="button" role="radio" data-set="final" aria-checked="true">Final<span class="cnt">29</span></button>
+    </div>
+  </div>
 
   <div class="toolbar">
     <div class="seg" role="tablist" aria-label="Study mode">
@@ -495,7 +508,7 @@ h1{font-family:var(--font-display);font-weight:400;font-size:clamp(2rem,7.4vw,2.
 "use strict";
 
 /* ---------------- study guide ---------------- */
-const TOPICS = ["Text formats", "Networking", "Security", "Intellectual property", "Email"];
+const TOPICS = ["Text formats", "Networking", "Security", "Intellectual property", "Email", "Databases", "Excel & VBA", "Programming languages"];
 const Q = [
   { t:0, q:"Which text format is interpreted by a browser into a visual image?",
     o:["JSON","HTML","CSV","UTF-8"], a:1,
@@ -608,11 +621,75 @@ const Q = [
     hint:"SMTP sends. Which ones receive?",
     ex:"Both receive mail. POP3 downloads messages to your computer and usually removes them from the server. IMAP keeps them on the server and syncs every device.",
     extra:"Write both: IMAP and POP3. SMTP sends; IMAP and POP3 receive.",
-    good:"You've got mail!", bad:"That one's for sending, not receiving." }
+    good:"You've got mail!", bad:"That one's for sending, not receiving." },
+
+  /* ---------- Test 2 ---------- */
+  { t:5, test:2, q:"What is the essential structural element that must exist in a Relational Database to store information?",
+    o:["Table","Spreadsheet","Index","Query"], a:0,
+    hint:"Rows and columns, like a grid.",
+    ex:"A relational database stores everything in tables. Each table is a grid of rows (records) and columns (fields).",
+    good:"Table set!", bad:"Not quite." },
+  { t:5, test:2, q:"What is the name of a column (or set of columns) in a table that must contain values that never repeat in different rows, to uniquely identify each row?",
+    o:["Primary key","Foreign key","Index","Data type"], a:0,
+    hint:"It's the main, one-of-a-kind ID.",
+    ex:"A primary key is different in every row, like a student ID. A foreign key points to a primary key in another table, and it can repeat.",
+    good:"Unlocked!", bad:"Wrong key." },
+  { t:5, test:2, q:"What is the name of the language used to retrieve information from a relational database?",
+    o:["SQL","HTML","JSON","VBA"], a:0,
+    hint:"Structured Query…",
+    ex:"SQL (Structured Query Language) asks the database for data, like SELECT name FROM students.",
+    sayEx:"SQL, Structured Query Language, asks the database for data, like select name from students.",
+    good:"Query complete!", bad:"Not that language." },
+  { t:5, test:2, q:"What is the minimal piece of data that can be added to a table in a relational database?",
+    o:["Row","Column","Cell","Table"], a:0,
+    hint:"You insert one record at a time.",
+    ex:"You add data one row (record) at a time. A single cell can't be added on its own, and adding a column changes the table's structure instead of adding data.",
+    good:"Row, row, row!", bad:"Not quite." },
+  { t:6, test:2, q:"What is the name of the memory space that a programmer uses to temporarily store a value during program execution?",
+    o:["Variable","Cell","Comment","Function"], a:0,
+    hint:"Its value can vary.",
+    ex:"A variable is a named spot in memory that holds a value while the program runs. In VBA you make one with Dim, like Dim total As Integer.",
+    good:"Stored it!", bad:"Not quite." },
+  { t:6, test:2, q:"What is the tool or feature in spreadsheet editors such as Microsoft Excel that calculates cell values automatically based on other cells?",
+    o:["Formula","Macro","Filter","Chart"], a:0,
+    hint:"It starts with an = sign.",
+    ex:"A formula starts with = and recalculates on its own, like =A1+B1. Change A1 and the answer updates automatically.",
+    sayEx:"A formula starts with an equals sign and recalculates on its own, like equals A1 plus B1. Change A1 and the answer updates automatically.",
+    good:"Calculated!", bad:"Not that tool." },
+  { t:6, test:2, q:"What is the name of the operator that makes decisions in the programming language VBA?",
+    o:["If – Else – Endif","For – Next","Dim – As","Sub – End Sub"], a:0,
+    hint:"\"IF it rains, take an umbrella, ELSE…\"",
+    ex:"If checks a condition and picks a path. In real VBA code it's written If … Then … Else … End If.",
+    sayEx:"If checks a condition and picks a path. In real VBA code it's written If, Then, Else, End If.",
+    good:"Good decision!", bad:"That one doesn't decide." },
+  { t:6, test:2, q:"What is the name of the operator that repeats a group of instructions several times?",
+    o:["For – Next","If – Else – Endif","Dim – As","Sub – End Sub"], a:0,
+    hint:"For i = 1 To 10 … ",
+    ex:"For … Next is a loop. For i = 1 To 10 runs the code between For and Next ten times.",
+    sayEx:"For Next is a loop. For i equals 1 to 10 runs the code between For and Next ten times.",
+    good:"Loop de loop!", bad:"That one doesn't repeat." },
+  { t:7, test:2, q:"Who created the C programming language?",
+    o:["Dennis Ritchie","Bjarne Stroustrup","James Gosling","Guido van Rossum"], a:0,
+    hint:"Bell Labs, early 1970s. He also helped build Unix.",
+    ex:"Dennis Ritchie created C at Bell Labs in the early 1970s and used it to help build Unix. James Gosling made Java, and Guido van Rossum made Python.",
+    good:"C-ya later!", bad:"Not the C creator." },
+  { t:7, test:2, q:"Who created the C++ programming language?",
+    o:["Bjarne Stroustrup","Dennis Ritchie","James Gosling","Linus Torvalds"], a:0,
+    hint:"He added classes to C, also at Bell Labs.",
+    ex:"Bjarne Stroustrup created C++ in the 1980s by adding classes to C. Your study guide spells it \"Straustrup\", and either spelling counts here.",
+    sayEx:"Bjarne Stroustrup created C plus plus in the 1980s by adding classes to C.",
+    good:"Plus plus points!", bad:"Not the C++ creator." }
 ];
+{ let n1 = 0, n2 = 0; Q.forEach((q) => { q.test = q.test || 1; q.n = q.test === 1 ? ++n1 : ++n2; }); }
 const ALL = Q.map((_, i) => i);
 const LETTERS = ["A", "B", "C", "D"];
-const TEST_AT = new Date("2026-10-22T08:00:00-07:00");
+const TEST_AT = null; // final exam date not set yet
+const SETS = { t1: "Test 1", t2: "Test 2", final: "Final" };
+const poolOf = (set) => set === "final" ? ALL.slice() : ALL.filter((i) => Q[i].test === (set === "t1" ? 1 : 2));
+let POOL = ALL.slice();
+const gnum = (qi) => (state && state.set === "final" ? `T${Q[qi].test} ` : "") + "#" + Q[qi].n;
+const fullNum = (qi) => `Test ${Q[qi].test} #${Q[qi].n}`;
+const addrFor = (kind, qi) => `cs100.quiz/test${Q[qi].test}/${kind}/${pad(Q[qi].n)}`;
 
 /* ---------------- helpers ---------------- */
 const $ = (s) => document.querySelector(s);
@@ -712,6 +789,7 @@ function stopSpeech() { if (!canSpeak) return; try { speechSynthesis.cancel(); }
 function isSpeaking() { try { return canSpeak && (speechSynthesis.speaking || speechSynthesis.pending); } catch (e) { return false; } }
 function spoken(s) {
   return String(s)
+    .replace(/C\+\+/g, "C plus plus")
     .replace(/POP3/g, "POP 3")
     .replace(/(\d)\s*–\s*(\d)/g, "$1 to $2")
     .replace(/[–—]/g, ", ")
@@ -793,19 +871,35 @@ function newRun(list, full) {
   list.forEach((i) => { shuffles[i] = shuffle([0, 1, 2, 3]); });
   return { list, pos: 0, answers: {}, shuffles, full };
 }
-function freshState() { return { v: 1, mode: "quiz", run: newRun(shuffle(ALL), true), cardOrder: ALL.slice(), cardPos: 0, flipped: false, cardsShuffled: false }; }
-function valid(s) {
+const SLOT_KEYS = ["run", "typeRun", "cardOrder", "cardPos", "flipped", "cardsShuffled"];
+const bestKey = (base) => state.set === "t1" ? base : `${base}-${state.set}`;
+function freshSlot(pool) {
+  return { run: newRun(shuffle(pool), true), typeRun: newTypeRun(shuffle(pool), true), cardOrder: pool.slice(), cardPos: 0, flipped: false, cardsShuffled: false };
+}
+function validSlot(x, pool) {
   try {
-    const r = s && s.run;
-    return s.v === 1 && (s.mode === "quiz" || s.mode === "cards" || s.mode === "type")
-      && r && Array.isArray(r.list) && r.list.length > 0
-      && r.list.every((i) => Number.isInteger(i) && i >= 0 && i < Q.length)
+    const inPool = (i) => pool.includes(i);
+    const r = x.run;
+    return !!(r && Array.isArray(r.list) && r.list.length > 0 && r.list.every(inPool)
       && r.shuffles && r.list.every((i) => Array.isArray(r.shuffles[i]) && r.shuffles[i].length === 4)
       && r.answers && typeof r.answers === "object" && Number.isInteger(r.pos) && r.pos >= 0 && r.pos <= r.list.length
-      && Array.isArray(s.cardOrder) && s.cardOrder.length === Q.length && Number.isInteger(s.cardPos) && s.cardPos >= 0 && s.cardPos < Q.length;
+      && validType(x.typeRun) && x.typeRun.list.every(inPool)
+      && Array.isArray(x.cardOrder) && x.cardOrder.length === pool.length && x.cardOrder.every(inPool)
+      && Number.isInteger(x.cardPos) && x.cardPos >= 0 && x.cardPos < pool.length);
   } catch (e) { return false; }
 }
-const save = () => store.set("cs100-state", state);
+function stash() { if (!state.set) return; const s = {}; SLOT_KEYS.forEach((k) => { s[k] = state[k]; }); state.sets[state.set] = s; }
+function loadSet(set) {
+  stash();
+  state.set = set;
+  POOL = poolOf(set);
+  let slot = state.sets[set];
+  if (!slot || !validSlot(slot, POOL)) slot = freshSlot(POOL);
+  SLOT_KEYS.forEach((k) => { state[k] = slot[k]; });
+  state.flipped = !!state.flipped;
+  state.cardsShuffled = !!state.cardsShuffled;
+}
+const save = () => { stash(); store.set("cs100-state", state); };
 
 /* ---------------- quiz ---------------- */
 function renderDots() {
@@ -840,8 +934,8 @@ function renderQuiz() {
   if (finished) { renderDone(); return; }
 
   const qi = run.list[run.pos], q = Q[qi], perm = run.shuffles[qi];
-  $("#addr").textContent = "cs100.quiz/q/" + pad(qi + 1);
-  $("#qnum").textContent = run.full ? `Question ${run.pos + 1} of ${run.list.length} · #${qi + 1}` : `Retry ${run.pos + 1} of ${run.list.length} · #${qi + 1}`;
+  $("#addr").textContent = addrFor("q", qi);
+  $("#qnum").textContent = run.full ? `Question ${run.pos + 1} of ${run.list.length} · ${gnum(qi)}` : `Retry ${run.pos + 1} of ${run.list.length} · ${gnum(qi)}`;
   $("#qtopic").textContent = TOPICS[q.t];
   $("#qbonus").hidden = !q.extra;
   $("#qtext").textContent = q.q;
@@ -956,13 +1050,13 @@ function renderDone() {
     pct >= 0.85 ? "So close. Retry the misses once and you're set." :
     pct >= 0.65 ? "Solid! A couple more rounds and it'll stick." :
     "Good start. Try the flashcards, then go again.";
-  const best = store.get("cs100-best", null);
-  $("#best").textContent = best != null ? `Best full run so far: ${best} / ${Q.length}` : "";
+  const best = store.get(bestKey("cs100-best"), null);
+  $("#best").textContent = best != null ? `Best full ${SETS[state.set]} run so far: ${best} / ${POOL.length}` : "";
   const ml = $("#missed");
   if (missed.length) {
     ml.hidden = false;
     ml.innerHTML = `<p class="eyebrow">Review these</p><ul class="missed-list">` +
-      missed.map((i) => `<li><span class="mnum">#${i + 1}</span><span class="mbody"><span class="mq">${esc(Q[i].q)}</span><span class="ma">${esc(answerText(Q[i]))}</span></span></li>`).join("") +
+      missed.map((i) => `<li><span class="mnum">${gnum(i)}</span><span class="mbody"><span class="mq">${esc(Q[i].q)}</span><span class="ma">${esc(answerText(Q[i]))}</span></span></li>`).join("") +
       `</ul>`;
   } else { ml.hidden = true; ml.innerHTML = ""; }
   $("#btn-retry").hidden = !missed.length;
@@ -971,7 +1065,7 @@ function renderDone() {
 }
 function finish() {
   const { right, total } = runStats();
-  if (state.run.full) { const best = store.get("cs100-best", null); if (best == null || right > best) store.set("cs100-best", right); }
+  if (state.run.full) { const k = bestKey("cs100-best"), best = store.get(k, null); if (best == null || right > best) store.set(k, right); }
   renderDone();
   sfx.fanfare();
   confetti($("#final"));
@@ -990,11 +1084,11 @@ function startRun(list, full) {
 /* ---------------- flashcards ---------------- */
 function renderCard() {
   const qi = state.cardOrder[state.cardPos], q = Q[qi];
-  $("#card-count").textContent = `Card ${state.cardPos + 1} of ${Q.length}`;
-  $("#cf-addr").textContent = "cs100.quiz/card/" + pad(qi + 1);
-  $("#cb-addr").textContent = "cs100.quiz/card/" + pad(qi + 1);
-  $("#cf-num").textContent = "#" + (qi + 1);
-  $("#cb-num").textContent = "#" + (qi + 1);
+  $("#card-count").textContent = `Card ${state.cardPos + 1} of ${POOL.length}`;
+  $("#cf-addr").textContent = addrFor("card", qi);
+  $("#cb-addr").textContent = addrFor("card", qi);
+  $("#cf-num").textContent = gnum(qi);
+  $("#cb-num").textContent = gnum(qi);
   $("#cf-topic").textContent = TOPICS[q.t];
   $("#cf-q").textContent = q.q;
   const code = $("#cf-code"); code.hidden = !q.code; code.textContent = q.code || "";
@@ -1019,7 +1113,7 @@ function flipCard() {
   save();
 }
 function cardStep(d) {
-  state.cardPos = (state.cardPos + d + Q.length) % Q.length;
+  state.cardPos = (state.cardPos + d + POOL.length) % POOL.length;
   state.flipped = false;
   stopSpeech(); sfx.tick(); renderCard();
   if (autoRead) say(cardSpeech());
@@ -1027,7 +1121,7 @@ function cardStep(d) {
 }
 function toggleCardShuffle() {
   state.cardsShuffled = !state.cardsShuffled;
-  state.cardOrder = state.cardsShuffled ? shuffle(ALL) : ALL.slice();
+  state.cardOrder = state.cardsShuffled ? shuffle(POOL) : POOL.slice();
   state.cardPos = 0; state.flipped = false;
   stopSpeech(); sfx.tick(); renderCard();
   mood("happy", state.cardsShuffled ? "Shuffled!" : "Back in order.");
@@ -1114,7 +1208,29 @@ const TYPE = [
       if (imap && pop) return { ok: true, extra: true };
       if (imap || pop) return { ok: true, note: "For extra credit, write both: IMAP and POP3." };
       return null;
-    } }
+    } },
+  /* Test 2 */
+  { acc: ["table", "tables", "relation", "relations", "databasetable"] },
+  { acc: ["primarykey", "primarykeys", "pk"], fn: (raw, n) => n.includes("foreign") ? { ok: false, note: "Foreign keys can repeat. The one that never repeats is the primary key." } : null },
+  { acc: ["sql", "structuredquerylanguage", "sequel"] },
+  { acc: ["row", "rows", "record", "records", "tuple"], fn: (raw, n) => {
+      if (/^(record|tuple)/.test(n)) return { ok: true, note: "Same idea! The study guide's word is Row." };
+      if (n.includes("column")) return { ok: false, note: "Adding a column changes the table's structure. You add data one row at a time." };
+      if (n.includes("cell")) return { ok: false, note: "You can't add a single cell by itself. Data goes in one row at a time." };
+      return null;
+    } },
+  { acc: ["variable", "variables", "var"] },
+  { acc: ["formula", "formulas", "formulae"], fn: (raw, n) => /^functions?$/.test(n) ? { ok: false, note: "Close! Functions like SUM go inside a formula, but the answer is Formula." } : null },
+  { acc: ["ifelseendif", "ifthenelseendif", "ifelse", "if"], fn: (raw, n) => {
+      if (!/^if/.test(n) || n.length > 26 || n.includes("for")) return null;
+      return { ok: true, note: n.includes("else") && n.includes("end") ? "" : "On the test, write all of it: If – Else – Endif." };
+    } },
+  { acc: ["fornext", "for", "forloop"], fn: (raw, n) => {
+      if (!(n === "for" || /^for(next|loop|each|to|i)/.test(n)) || n.includes("if")) return null;
+      return { ok: true, note: n.includes("next") ? "" : "On the test, write both parts: For – Next." };
+    } },
+  { acc: ["dennisritchie", "ritchie"] },
+  { acc: ["bjarnestroustrup", "stroustrup", "bjarnestraustrup", "straustrup"] }
 ];
 function grade(qi, raw) {
   const n = norm(raw), t = TYPE[qi];
@@ -1142,7 +1258,7 @@ function tVerdict(qi, g) {
   return g.partial ? "Halfway there!" : Q[qi].bad;
 }
 function tNote(g) {
-  if (g.other !== undefined) return `That's the answer to #${g.other + 1} (${answerText(Q[g.other])}).`;
+  if (g.other !== undefined) return `That's the answer to ${fullNum(g.other)} (${answerText(Q[g.other])}).`;
   return g.note || "";
 }
 function renderTypeDots() {
@@ -1173,8 +1289,8 @@ function renderType() {
   renderTypeDots();
   if (finished) { renderTypeDone(); return; }
   const qi = run.list[run.pos], q = Q[qi];
-  $("#t-addr").textContent = "cs100.quiz/type/" + pad(qi + 1);
-  $("#t-num").textContent = run.full ? `Question ${run.pos + 1} of ${run.list.length} · #${qi + 1}` : `Retry ${run.pos + 1} of ${run.list.length} · #${qi + 1}`;
+  $("#t-addr").textContent = addrFor("type", qi);
+  $("#t-num").textContent = run.full ? `Question ${run.pos + 1} of ${run.list.length} · ${gnum(qi)}` : `Retry ${run.pos + 1} of ${run.list.length} · ${gnum(qi)}`;
   $("#t-topic").textContent = TOPICS[q.t];
   $("#t-bonus").hidden = !q.extra;
   $("#t-q").textContent = q.q;
@@ -1280,13 +1396,13 @@ function renderTypeDone() {
     pct >= 0.85 ? "So close. Retry the misses once and you're set." :
     pct >= 0.65 ? "Solid! Typing it is harder, and you're getting there." :
     "Good start. Flip through the flashcards, then type them again.";
-  const best = store.get("cs100-type-best", null);
-  $("#t-best").textContent = best != null ? `Best full type-it run: ${best} / ${Q.length}` : "";
+  const best = store.get(bestKey("cs100-type-best"), null);
+  $("#t-best").textContent = best != null ? `Best full ${SETS[state.set]} type-it run: ${best} / ${POOL.length}` : "";
   const ml = $("#t-missed");
   if (missed.length) {
     ml.hidden = false;
     ml.innerHTML = `<p class="eyebrow">Review these</p><ul class="missed-list">` +
-      missed.map((i) => `<li><span class="mnum">#${i + 1}</span><span class="mbody"><span class="mq">${esc(Q[i].q)}</span><span class="ma">${esc(answerText(Q[i]))}</span></span></li>`).join("") +
+      missed.map((i) => `<li><span class="mnum">${gnum(i)}</span><span class="mbody"><span class="mq">${esc(Q[i].q)}</span><span class="ma">${esc(answerText(Q[i]))}</span></span></li>`).join("") +
       `</ul>`;
   } else { ml.hidden = true; ml.innerHTML = ""; }
   $("#t-retry").hidden = !missed.length;
@@ -1295,7 +1411,7 @@ function renderTypeDone() {
 }
 function typeFinish() {
   const { right, total } = typeStats();
-  if (state.typeRun.full) { const best = store.get("cs100-type-best", null); if (best == null || right > best) store.set("cs100-type-best", right); }
+  if (state.typeRun.full) { const k = bestKey("cs100-type-best"), best = store.get(k, null); if (best == null || right > best) store.set(k, right); }
   renderTypeDone();
   sfx.fanfare();
   confetti($("#t-final"));
@@ -1328,11 +1444,27 @@ function armRestart(btn, fn) {
     timer = setTimeout(disarm, 3000);
   });
 }
+function renderSetUI() {
+  $$(".set-seg button").forEach((b) => b.setAttribute("aria-checked", String(b.dataset.set === state.set)));
+  $("#sub").textContent = state.set === "final"
+    ? `All ${POOL.length} study-guide questions from Test 1 and Test 2. Tap an answer to hear how you did.`
+    : `${SETS[state.set]}: ${POOL.length} study-guide questions. Tap an answer to hear how you did.`;
+}
+function pickSet(set) {
+  if (set === state.set || !SETS[set]) return;
+  stopSpeech(); sfx.tick();
+  loadSet(set);
+  renderSetUI();
+  setMode(state.mode);
+  mood("happy", set === "final" ? "Final mode. Everything!" : `${SETS[set]} only!`);
+  save();
+}
 function wireType() {
-  armRestart($("#btn-restart-mid"), () => { startRun(shuffle(ALL), true); mood("happy", "Fresh start!"); });
-  armRestart($("#t-restart-mid"), () => { typeStart(shuffle(ALL), true); mood("happy", "Fresh start!"); });
+  $$(".set-seg button").forEach((b) => b.addEventListener("click", () => pickSet(b.dataset.set)));
+  armRestart($("#btn-restart-mid"), () => { startRun(shuffle(POOL), true); mood("happy", "Fresh start!"); });
+  armRestart($("#t-restart-mid"), () => { typeStart(shuffle(POOL), true); mood("happy", "Fresh start!"); });
   $("#c-restart").addEventListener("click", () => {
-    if (state.cardsShuffled) state.cardOrder = shuffle(ALL);
+    if (state.cardsShuffled) state.cardOrder = shuffle(POOL);
     state.cardPos = 0; state.flipped = false;
     stopSpeech(); sfx.tick(); renderCard();
     mood("happy", "Back to card 1!");
@@ -1353,7 +1485,7 @@ function wireType() {
     if (autoRead) say(spoken("Hint: " + Q[state.typeRun.list[state.typeRun.pos]].hint));
   });
   $("#t-retry").addEventListener("click", () => { const { missed } = typeStats(); if (missed.length) typeStart(shuffle(missed), false); });
-  $("#t-restart").addEventListener("click", () => typeStart(shuffle(ALL), true));
+  $("#t-restart").addEventListener("click", () => typeStart(shuffle(POOL), true));
 }
 function renderToggles() {
   const s = $("#tog-sound");
@@ -1367,8 +1499,9 @@ function renderToggles() {
   $$(".read-btn").forEach((b) => { b.hidden = !canSpeak; });
 }
 function renderCountdown() {
-  const ms = TEST_AT.getTime() - Date.now();
   const c = $("#countdown");
+  if (!TEST_AT) { c.textContent = "Final exam prep · Test 1 + Test 2"; return; }
+  const ms = TEST_AT.getTime() - Date.now();
   if (ms <= 0) { c.textContent = "Test was Thu, Oct 22. Hope it went great!"; return; }
   const h = Math.floor(ms / 3.6e6), d = Math.floor(h / 24), hr = h % 24;
   const hrs = (n) => `${n} hr${n === 1 ? "" : "s"}`;
@@ -1392,7 +1525,7 @@ function wire() {
   $("#btn-hint").addEventListener("click", showHint);
   $("#btn-next").addEventListener("click", next);
   $("#btn-retry").addEventListener("click", () => { const { missed } = runStats(); if (missed.length) startRun(shuffle(missed), false); });
-  $("#btn-restart").addEventListener("click", () => startRun(shuffle(ALL), true));
+  $("#btn-restart").addEventListener("click", () => startRun(shuffle(POOL), true));
   $("#btn-to-cards").addEventListener("click", () => { sfx.tick(); setMode("cards"); });
   $("#flip").addEventListener("click", flipCard);
   $("#btn-flip").addEventListener("click", flipCard);
@@ -1432,10 +1565,12 @@ function wire() {
 
 function boot(data) {
   const cand = (data && data.state) || store.get("cs100-state", null);
-  state = valid(cand) ? cand : freshState();
-  state.flipped = !!state.flipped;
-  state.cardsShuffled = !!state.cardsShuffled;
-  if (!validType(state.typeRun)) state.typeRun = newTypeRun(shuffle(ALL), true);
+  const ok = cand && cand.v === 2 && cand.sets && typeof cand.sets === "object" && ["quiz", "cards", "type"].includes(cand.mode) && SETS[cand.set];
+  state = ok ? cand : { v: 2, mode: "quiz", set: null, sets: {} };
+  const want = ok ? cand.set : "final";
+  state.set = null;
+  loadSet(want);
+  renderSetUI();
   wire();
   wireType();
   renderToggles();
